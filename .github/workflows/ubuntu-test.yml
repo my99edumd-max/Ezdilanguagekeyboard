@@ -1,0 +1,24 @@
+
+name: Test GitHub Runner
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check keyboard project
+        run: |
+          echo "GitHub runner is working!"
+          echo "Checking keyboard project..."
+          test -d EzidiKeyboard_FullyPrepared
+          echo "Keyboard project folder exists."
+          find EzidiKeyboard_FullyPrepared -maxdepth 3 -type f
