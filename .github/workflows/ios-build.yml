@@ -4,13 +4,16 @@ name: Build Ezidi Keyboard
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
-  runs-on: macos-15
+    runs-on: macos-15
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -19,7 +22,7 @@ jobs:
         run: xcodegen generate
         working-directory: EzidiKeyboard_FullyPrepared
 
-      - name: Build for Simulator
+      - name: Build for iOS Simulator
         run: |
           xcodebuild \
             -project EzidiKeyboard.xcodeproj \
@@ -29,3 +32,15 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
         working-directory: EzidiKeyboard_FullyPrepared
+
+      - name: Package simulator application
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          zip -r "$GITHUB_WORKSPACE/EzidiKeyboard-Simulator.zip" EzidiKeyboard.app
+        working-directory: EzidiKeyboard_FullyPrepared
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EzidiKeyboard-Simulator
+          path: EzidiKeyboard-Simulator.zip
