@@ -3,6 +3,7 @@ import UIKit
 final class KeyboardViewController: UIInputViewController {
     private var data: [String: Any] = [:]
     private var isEmoji = false
+    private var emojiCategory = 0
     private var symbolPage = 0
     private var root = UIStackView()
 
