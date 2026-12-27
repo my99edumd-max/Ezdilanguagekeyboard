@@ -1,0 +1,31 @@
+
+name: Build Ezidi Keyboard
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+        working-directory: EzidiKeyboard_FullyPrepared
+
+      - name: Build for Simulator
+        run: |
+          xcodebuild \
+            -project EzidiKeyboard.xcodeproj \
+            -scheme EzidiKeyboard \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+        working-directory: EzidiKeyboard_FullyPrepared
